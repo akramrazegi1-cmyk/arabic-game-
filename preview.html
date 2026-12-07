@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بازی آموزشی فعل امر عربی | پایه نهم</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Amiri:wght@700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Vazirmatn', sans-serif;
+    background: linear-gradient(145deg, #d9f8ff, #e8fbe2, #fff2d9);
+    color: #334155;
+    overflow-x: hidden;
+}
+
+/* پس زمینه طبیعت */
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.sun {
+    position: absolute;
+    top: 35px;
+    left: 8%;
+    width: 75px;
+    height: 75px;
+    background: #ffdc69;
+    border-radius: 50%;
+    box-shadow: 0 0 40px #ffe68b;
+}
+
+.rainbow {
+    position: absolute;
+    top: -115px;
+    right: 15%;
+    width: 300px;
+    height: 300px;
+    border: 18px solid #ff8b9e;
+    border-bottom: none;
+    border-radius: 160px 160px 0 0;
+    opacity: .35;
+}
+
+.rainbow::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 17px solid #ffc85c;
+    border-bottom: none;
+    border-radius: 140px 140px 0 0;
+}
+
+.rainbow::after {
+    content: "";
+    position: absolute;
+    inset: 32px;
+    border: 17px solid #80d8a6;
+    border-bottom: none;
+    border-radius: 120px 120px 0 0;
+}
+
+.cloud {
+    position: absolute;
+    width: 100px;
+    height: 30px;
+    background: white;
+    border-radius: 30px;
+    opacity: .8;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 40px;
+    height: 40px;
+    top: -20px;
+    left: 15px;
+}
+
+.cloud::after {
+    width: 50px;
+    height: 50px;
+    top: -28px;
+    right: 15px;
+}
+
+.cloud.one {
+    top: 130px;
+    right: 8%;
+}
+
+.cloud.two {
+    top: 220px;
+    left: 10%;
+    transform: scale(.8);
+}
+
+.grass {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 65px;
+    background: linear-gradient(to top, #80d68c, #b4ed9e);
+    z-index: -1;
+}
+
+.grass::before {
+    content: "🌷 🌼 🌻 🌿 🌸 🌼 🌷 🌻 🌿 🌸 🌼 🌷 🌻";
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: -27px;
+    font-size: 23px;
+    letter-spacing: 9px;
+}
+
+.tree {
+    position: fixed;
+    bottom: 48px;
+    font-size: 65px;
+    z-index: -1;
+}
+
+.tree.left {
+    left: 2%;
+}
+
+.tree.right {
+    right: 2%;
+}
+
+/* محتوای اصلی */
+.container {
+    width: min(700px, 93%);
+    margin: 35px auto 100px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: clamp(24px, 5vw, 34px);
+    color: #287b69;
+    margin-bottom: 5px;
+    font-weight: 900;
+}
+
+header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.card {
+    background: rgba(255,255,255,.94);
+    border: 2px solid white;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 12px 35px rgba(65, 120, 95, .13);
+    margin-bottom: 18px;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.info span {
+    background: #e9f8ee;
+    padding: 9px 15px;
+    border-radius: 15px;
+    font-size: 13px;
+    color: #26765a;
+    font-weight: 700;
+}
+
+.progress {
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #64d69b, #42b8d4);
+    transition: .4s;
+}
+
+.question-label {
+    text-align: center;
+    font-size: 14px;
+    color: #94a3b8;
+    font-weight: 700;
+}
+
+.question {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 12px 0 25px;
+    color: #334155;
+    line-height: 1.8;
+}
+
+.arabic {
+    font-family: 'Amiri', serif;
+    font-size: 38px;
+    color: #16866c;
+    direction: rtl;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.answer {
+    background: #f0f9ff;
+    border: 2px solid #d5eaf5;
+    padding: 15px 8px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: #334155;
+    transition: .2s;
+}
+
+.answer:hover {
+    background: #dff4ff;
+    transform: translateY(-2px);
+}
+
+.answer.correct {
+    background: #d7f9e2;
+    border-color: #43c77b;
+    color: #167344;
+}
+
+.answer.wrong {
+    background: #ffe0e0;
+    border-color: #f07878;
+    color: #b42323;
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+.feedback {
+    display: none;
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.9;
+}
+
+.feedback.good {
+    display: block;
+    background: #e0f8e9;
+    color: #177245;
+}
+
+.feedback.bad {
+    display: block;
+    background: #fff0e9;
+    color: #b45335;
+}
+
+.next-btn, .start-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: linear-gradient(120deg, #42bd91, #37a9bd);
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.next-btn:hover, .start-btn:hover {
+    filter: brightness(1.05);
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* صفحه شروع و پایان */
+.intro {
+    text-align: center;
+}
+
+.intro .emoji {
+    font-size: 65px;
+    margin: 10px;
+}
+
+.intro h2 {
+    color: #287b69;
+}
+
+.intro p {
+    line-height: 2;
+    color: #64748b;
+}
+
+.rules {
+    background: #f1fbf5;
+    border-radius: 17px;
+    padding: 15px;
+    text-align: right;
+    line-height: 2.1;
+    font-size: 14px;
+}
+
+.result {
+    text-align: center;
+}
+
+.result .trophy {
+    font-size: 75px;
+}
+
+.result h2 {
+    color: #21866b;
+}
+
+.result-number {
+    font-size: 48px;
+    color: #e5a52c;
+    font-weight: 900;
+}
+
+.review {
+    text-align: right;
+    background: #f1f8ff;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 15px;
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    color: #648875;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media(max-width:480px) {
+    .card {
+        padding: 18px;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .question {
+        font-size: 19px;
+    }
+
+    .tree {
+        font-size: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="sun"></div>
+    <div class="rainbow"></div>
+    <div class="cloud one"></div>
+    <div class="cloud two"></div>
+</div>
+
+<div class="tree left">🌳</div>
+<div class="tree right">🌲</div>
+<div class="grass"></div>
+
+<main class="container">
+
+<header>
+    <h1>🌈 باغ فعل امر عربی 🌸</h1>
+    <p>بازی آموزشی و سرگرم‌کننده عربی | ویژه پایه نهم</p>
+</header>
+
+<!-- صفحه شروع -->
+<section class="card intro" id="intro">
+
+    <div class="emoji">🌻📚🌈</div>
+
+    <h2>به باغ فعل امر خوش آمدی!</h2>
+
+    <p>
+        آماده‌ای با حل سؤال‌های جذاب، قهرمان فعل امر عربی بشی؟
+        <br>
+        در این بازی باید صیغه‌های فعل امر را درست تشخیص بدهی.
+    </p>
+
+    <div class="rules">
+        🌱 تعداد سؤال‌ها: ۱۲ سؤال
+
+        <br>
+        🌷 موضوع: شش صیغه فعل امر مخاطب
+
+        <br>
+        ⭐ هر پاسخ درست: یک امتیاز
+
+        <br>
+        🏆 در پایان، امتیاز و نتیجه‌ات نمایش داده می‌شود.
+    </div>
+
+    <button class="start-btn" onclick="startGame()">
+        شروع بازی 🚀
+    </button>
+
+</section>
+
+<!-- صفحه بازی -->
+<section class="card hidden" id="game">
+
+    <div class="info">
+        <span id="questionNumber">سؤال ۱ از ۱۲</span>
+        <span id="score">امتیاز: ۰</span>
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <div class="question-label">سؤال را با دقت بخوان 👇</div>
+
+    <div class="question" id="question"></div>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <button class="next-btn hidden" id="next" onclick="nextQuestion()">
+        سؤال بعدی ⬅️
+    </button>
+
+</section>
+
+<!-- صفحه نتیجه -->
+<section class="card result hidden" id="result">
+
+    <div class="trophy" id="trophy">🏆</div>
+
+    <h2 id="resultTitle">آفرین!</h2>
+
+    <p>نتیجه بازی تو:</p>
+
+    <div class="result-number" id="finalScore">۰ از ۱۲</div>
+
+    <p id="resultMessage"></p>
+
+    <div class="review" id="review"></div>
+
+    <button class="start-btn" onclick="startGame()">
+        🔄 بازی دوباره
+    </button>
+
+</section>
+
+<footer>
+    ساخته شده برای یادگیری شیرین زبان عربی 🌺
+    <br>
+    پایه نهم | آموزش فعل امر
+</footer>
+
+</main>
+
+<script>
+
+// اطلاعات اصلی شش صیغه فعل امر
+const forms = [
+    {
+        pronoun: "أَنْتَ",
+        verb: "اُدْرُسْ",
+        meaning: "تو (پسر) بخوان",
+        type: "مفرد مذکر"
+    },
+    {
+        pronoun: "أَنْتِ",
+        verb: "اُدْرُسي",
+        meaning: "تو (دختر) بخوان",
+        type: "مفرد مؤنث"
+    },
+    {
+        pronoun: "أَنْتُما (مذکر)",
+        verb: "اُدْرُسا",
+        meaning: "شما دو پسر بخوانید",
+        type: "مثنی مذکر"
+    },
+    {
+        pronoun: "أَنْتُما (مؤنث)",
+        verb: "اُدْرُسا",
+        meaning: "شما دو دختر بخوانید",
+        type: "مثنی مؤنث"
+    },
+    {
+        pronoun: "أَنْتُمْ",
+        verb: "اُدْرُسوا",
+        meaning: "شما پسران بخوانید",
+        type: "جمع مذکر"
+    },
+    {
+        pronoun: "أَنْتُنَّ",
+        verb: "اُدْرُسْنَ",
+        meaning: "شما دختران بخوانید",
+        type: "جمع مؤنث"
+    }
+];
+
+let questions = [];
+let current = 0;
+let points = 0;
+let answered = false;
+let wrongAnswers = [];
+
+// ساخت سؤال‌ها
+function createQuestions() {
+
+    let list = [];
+
+    forms.forEach((form, index) => {
+
+        list.push({
+            title: `فعل امر مناسب ضمیر <span class="arabic">${form.pronoun}</span> کدام است؟`,
+            options: shuffle(forms.map(x => x.verb).filter((v, i, a) => a.indexOf(v) === i)),
+            correct: form.verb,
+            explanation: `${form.pronoun} ← ${form.verb} (${form.meaning})`
+        });
+
+        list.push({
+            title: `معنی فعل <span class="arabic">${form.verb}</span> چیست؟`,
+            options: shuffle([
+                form.meaning,
+                ...shuffle(forms.filter((x, i) => i !== index).map(x => x.meaning)).slice(0, 3)
+            ]),
+            correct: form.meaning,
+            explanation: `${form.verb} یعنی ${form.meaning}`
+        });
+
+    });
+
+    // انتخاب ۱۲ سؤال
+    return shuffle(list).slice(0, 12);
+}
+
+// به هم زدن ترتیب گزینه‌ها
+function shuffle(array) {
+    return [...array].sort(() => Math.random() - 0.5);
+}
+
+// نمایش صفحه
+function show(id) {
+    document.querySelectorAll('.container > section').forEach(el => {
+        el.classList.add('hidden');
+    });
+
+    document.getElementById(id).classList.remove('hidden');
+}
+
+// شروع بازی
+function startGame() {
+
+    questions = createQuestions();
+    current = 0;
+    points = 0;
+    wrongAnswers = [];
+
+    document.getElementById('score').innerText = 'امتیاز: ۰';
+
+    show('game');
+    displayQuestion();
+}
+
+// نمایش سؤال
+function displayQuestion() {
+
+    answered = false;
+
+    const q = questions[current];
+
+    document.getElementById('questionNumber').innerText =
+        `سؤال ${current + 1} از ${questions.length}`;
+
+    document.getElementById('progress').style.width =
+        `${(current / questions.length) * 100}%`;
+
+    document.getElementById('question').innerHTML = q.title;
+
+    const answerBox = document.getElementById('answers');
+
+    answerBox.innerHTML = '';
+
+    document.getElementById('feedback').className = 'feedback';
+    document.getElementById('feedback').innerHTML = '';
+
+    document.getElementById('next').classList.add('hidden');
+
+    shuffle(q.options).forEach(option => {
+
+        const button = document.createElement('button');
+
+        button.className = 'answer';
+        button.innerText = option;
+
+        button.onclick = () => checkAnswer(button, option);
+
+        answerBox.appendChild(button);
+
+    });
+}
+
+// بررسی پاسخ
+function checkAnswer(button, selected) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const q = questions[current];
+    const feedback = document.getElementById('feedback');
+
+    document.querySelectorAll('.answer').forEach(btn => {
+        btn.disabled = true;
+
+        if (btn.innerText === q.correct) {
+            btn.classList.add('correct');
+        }
+    });
+
+    if (selected === q.correct) {
+
+        points++;
+
+        feedback.className = 'feedback good';
+        feedback.innerHTML = `🌟 آفرین! پاسخ کاملاً درست است.<br>${q.explanation}`;
+
+    } else {
+
+        button.classList.add('wrong');
+
+        wrongAnswers.push({
+            question: q.title,
+            correct: q.correct
+        });
+
+        feedback.className = 'feedback bad';
+        feedback.innerHTML =
+            `🌱 پاسخ درست این بود: <b>${q.correct}</b><br>${q.explanation}`;
+
+    }
+
+    document.getElementById('score').innerText =
+        `امتیاز: ${points}`;
+
+    document.getElementById('next').classList.remove('hidden');
+
+    if (current === questions.length - 1) {
+        document.getElementById('next').innerText = 'دیدن نتیجه 🏆';
+    } else {
+        document.getElementById('next').innerText = 'سؤال بعدی ⬅️';
+    }
+}
+
+// سؤال بعدی
+function nextQuestion() {
+
+    current++;
+
+    if (current < questions.length) {
+        displayQuestion();
+    } else {
+        finishGame();
+    }
+
+}
+
+// پایان بازی
+function finishGame() {
+
+    show('result');
+
+    document.getElementById('progress').style.width = '100%';
+
+    document.getElementById('finalScore').innerText =
+        `${points} از ${questions.length}`;
+
+    let title, message, trophy;
+
+    if (points >= 11) {
+
+        title = 'فوق‌العاده‌ای! 🌟';
+        message = 'تو استاد باغ فعل امر شدی!';
+        trophy = '🏆';
+
+    } else if (points >= 8) {
+
+        title = 'آفرین! 👏';
+        message = 'عملکردت خیلی خوب بود. کمی بیشتر تمرین کن.';
+        trophy = '🥇';
+
+    } else if (points >= 5) {
+
+        title = 'تلاش خوبی داشتی! 🌷';
+        message = 'با مرور صیغه‌ها می‌توانی بهتر شوی.';
+        trophy = '🥈';
+
+    } else {
+
+        title = 'هنوز فرصت داری! 🌱';
+        message = 'نگران نباش! دوباره بازی کن و صیغه‌ها را یاد بگیر.';
+        trophy = '🌻';
+
+    }
+
+    document.getElementById('resultTitle').innerText = title;
+    document.getElementById('resultMessage').innerText = message;
+    document.getElementById('trophy').innerText = trophy;
+
+    let review = '<b>📚 مرور شش صیغه فعل امر:</b><br><br>';
+
+    forms.forEach(form => {
+
+        review += `
+        <div>
+            <span class="arabic">${form.pronoun}</span>
+            =
+            <span class="arabic">${form.verb}</span>
+            <br>
+            <small>${form.meaning}</small>
+        </div>
+        <hr>
+        `;
+
+    });
+
+    document.getElementById('review').innerHTML = review;
+
+}
+
+</script>
+
+</body>
+</html>
